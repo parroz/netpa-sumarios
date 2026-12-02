@@ -1,0 +1,3 @@
+interface:
+  display_name: "Preencher sumários"
+  short_description: "Prepara e lança os sumários no netPA"

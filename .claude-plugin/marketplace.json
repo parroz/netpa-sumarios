@@ -3,6 +3,7 @@
   "owner": {
     "name": "Pedro Serra"
   },
+  "description": "Skill que prepara e lança os sumários semanais no netPA (Universidade Lusófona).",
   "plugins": [
     {
       "name": "netpa-sumarios",

@@ -3,7 +3,7 @@
 Lançar sumários no netPA (Universidade Lusófona) a partir de um ficheiro TOML.
 
 Uso:
-    python3 sumarios.py listar [--todos]
+    python3 sumarios.py listar [--todos]   (--todos inclui as já lançadas, com o título)
     python3 sumarios.py lancar semana.toml [--simular | --confirmar]
 
 Configuração em netpa.toml (user, password, ano_letivo, uc opcional),
@@ -122,7 +122,9 @@ class Aula:
         self.uc, _, self.turma = self.uc_turma.rpartition(" / ")
         self.cod_uc = self.id.split(":")[4]
         self.estado = j["estadoCalcField"]
-        self.resumo = j.get("resumoCalcField") or ""
+        # Título do sumário já lançado; pode vir com HTML e entidades.
+        resumo = html.unescape(re.sub(r"<[^>]+>", " ", j.get("resumoCalcField") or ""))
+        self.resumo = " ".join(resumo.split())
         m = re.search(r'href="(page\?stage=CreateEditSumario[^"]+)"[^>]*title="Lançar"', j["accaoCalcField"])
         self.link_lancar = html.unescape(m.group(1)) if m else None
 
@@ -235,6 +237,8 @@ def cmd_listar(args):
         aulas = [a for a in aulas if a.estado != "Lançado"]
     for a in sorted(aulas, key=lambda a: (a.data, a.hora)):
         print(a)
+        if a.resumo:
+            print(f"    {a.resumo}")
     faltou = [a for a in aulas if a.estado == "Faltou"]
     if faltou:
         print(f"\n⚠️  {len(faltou)} aula(s) marcadas 'Faltou' (prazo expirado). "
@@ -356,7 +360,7 @@ def main():
     p = argparse.ArgumentParser(description="Lançar sumários no netPA")
     sub = p.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("listar", help="lista aulas por lançar / fora de prazo")
-    l.add_argument("--todos", action="store_true", help="inclui as já lançadas")
+    l.add_argument("--todos", action="store_true", help="inclui as já lançadas, com o título de cada sumário")
     l.set_defaults(func=cmd_listar)
     s = sub.add_parser("lancar", help="lança os sumários de um ficheiro de semana")
     s.add_argument("ficheiro")

@@ -25,7 +25,7 @@ Exemplo genérico:
 ## Ficheiro de estilo do professor
 
 Cada professor pode criar `sumarios/estilo.md` na pasta da cadeira (ver
-`estilo.exemplo.md` na raiz do plugin) com:
+`assets/estilo.exemplo.md` nesta skill) com:
 - exemplos de sumários que já lançou, para manter o tom e a numeração;
 - notas sobre as suas turmas (horários, turmas com particularidades no netPA,
   número habitual de presenças).

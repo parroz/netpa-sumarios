@@ -1,6 +1,6 @@
 {
   "name": "netpa-sumarios",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Prepara e lança os sumários semanais no netPA (Universidade Lusófona) a partir dos materiais de cada cadeira.",
   "author": {
     "name": "Pedro Serra"
